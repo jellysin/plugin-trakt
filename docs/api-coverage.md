@@ -3,9 +3,9 @@
 
 # Trakt API coverage
 
-Every operation of the Trakt API 2.0.0 as published at <https://developer.trakt.tv/openapi.json> (SHA-256 `3be7fa10b70c75d8`, checked 2026-11-01).
+Every operation of the Trakt API 2.0.0 as published at <https://developer.trakt.tv/openapi.json> (SHA-256 `5210cd9716f2900f`, checked 2026-12-17).
 
-333 operations in 26 sections; 0 implemented.
+333 operations in 27 sections; 0 implemented.
 
 Columns: *auth* is the OAuth requirement, *vip* marks VIP-only operations (HTTP 426 for other accounts) and
 VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin reads VIP status from
@@ -15,6 +15,7 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 
 | Section | Operations | Implemented |
 |---|---|---|
+| [awards](#awards) | 2 | 0 |
 | [calendars](#calendars) | 12 | 0 |
 | [certifications](#certifications) | 3 | 0 |
 | [checkin](#checkin) | 2 | 0 |
@@ -24,12 +25,12 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | [genres](#genres) | 1 | 0 |
 | [languages](#languages) | 1 | 0 |
 | [lists](#lists) | 15 | 0 |
-| [media](#media) | 3 | 0 |
+| [media](#media) | 4 | 0 |
 | [movies](#movies) | 30 | 0 |
 | [networks](#networks) | 1 | 0 |
 | [notes](#notes) | 5 | 0 |
 | [oauth](#oauth) | 5 | 0 |
-| [people](#people) | 7 | 0 |
+| [people](#people) | 9 | 0 |
 | [recommendations](#recommendations) | 4 | 0 |
 | [scrobble](#scrobble) | 3 | 0 |
 | [search](#search) | 5 | 0 |
@@ -38,9 +39,16 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | [smart_lists](#smart_lists) | 4 | 0 |
 | [sync](#sync) | 36 | 0 |
 | [team](#team) | 1 | 0 |
-| [users](#users) | 106 | 0 |
+| [users](#users) | 101 | 0 |
 | [watchnow](#watchnow) | 2 | 0 |
 | [younify](#younify) | 6 | 0 |
+
+## awards
+
+| Method | Path | Summary | Auth | VIP | Pagination | Extended | Status |
+|---|---|---|---|---|---|---|---|
+| GET | `/awards` | Get the award catalog | none | no | no | no | planned |
+| GET | `/awards/ceremonies` | Get upcoming award ceremonies | none | no | no | no | planned |
 
 ## calendars
 
@@ -148,6 +156,7 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 |---|---|---|---|---|---|---|---|
 | GET | `/media/anticipated` | Get anticipated media | none | no | yes | yes | planned |
 | GET | `/media/popular` | Get popular media | none | no | yes | yes | planned |
+| GET | `/media/recommendations/anticipated` | Get anticipated media recommendations | required | no | yes | no | planned |
 | GET | `/media/trending` | Get trending media | none | no | yes | yes | planned |
 
 ## movies
@@ -158,16 +167,16 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | GET | `/movies/boxoffice` | Get the weekend box office | none | no | no | no | planned |
 | GET | `/movies/collected/{period}` | Get the most collected movies | none | no | yes | yes | planned |
 | GET | `/movies/favorited/{period}` | Get the most favorited movies | none | no | yes | yes | planned |
-| GET | `/movies/hot` | Get hot movies | none | no | yes | yes | planned |
 | GET | `/movies/played/{period}` | Get the most played movies | none | no | yes | yes | planned |
 | GET | `/movies/popular` | Get popular movies | none | no | yes | yes | planned |
-| GET | `/movies/streaming/{period}` | Get streaming movies | none | no | yes | yes | planned |
+| GET | `/movies/recommendations/anticipated` | Get anticipated movie recommendations | required | no | yes | no | planned |
 | GET | `/movies/trending` | Get trending movies | none | no | yes | yes | planned |
 | GET | `/movies/updates/id/{start_date}` | Get recently updated movie Trakt IDs | none | no | no | no | planned |
 | GET | `/movies/updates/{start_date}` | Get recently updated movies | none | no | no | no | planned |
 | GET | `/movies/watched/{period}` | Get the most watched movies | none | no | yes | yes | planned |
 | GET | `/movies/{id}` | Get a movie | none | no | no | yes | planned |
 | GET | `/movies/{id}/aliases` | Get all movie aliases | none | no | no | no | planned |
+| GET | `/movies/{id}/awards` | Get movie awards | none | no | no | no | planned |
 | GET | `/movies/{id}/comments/{sort}` | Get all movie comments | optional | no | yes | no | planned |
 | GET | `/movies/{id}/lists/{type}/{sort}` | Get lists containing this movie | none | no | yes | no | planned |
 | GET | `/movies/{id}/people` | Get all people for a movie | none | no | no | yes | planned |
@@ -218,10 +227,12 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | GET | `/people/updates/id/{start_date}` | Get recently updated people Trakt IDs | none | no | no | no | planned |
 | GET | `/people/updates/{start_date}` | Get recently updated people | none | no | no | no | planned |
 | GET | `/people/{id}/` | Get a single person | none | no | no | yes | planned |
+| GET | `/people/{id}/awards` | Get person awards | none | no | no | no | planned |
 | GET | `/people/{id}/lists/{type}/{sort}` | Get lists containing this person | none | no | yes | no | planned |
 | GET | `/people/{id}/movies` | Get movie credits | none | no | no | yes | planned |
 | POST | `/people/{id}/report` | Report a person | required | no | no | no | planned |
 | GET | `/people/{id}/shows` | Get show credits | none | no | no | yes | planned |
+| GET | `/people/{id}/shows/{show_id}/episodes` | Get show episode credits | none | no | yes | yes | planned |
 
 ## recommendations
 
@@ -263,16 +274,16 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | GET | `/shows/anticipated` | Get the most anticipated shows | none | no | yes | yes | planned |
 | GET | `/shows/collected/{period}` | Get the most collected shows | none | no | yes | yes | planned |
 | GET | `/shows/favorited/{period}` | Get the most favorited shows | none | no | yes | yes | planned |
-| GET | `/shows/hot` | Get hot shows | none | no | yes | yes | planned |
 | GET | `/shows/played/{period}` | Get the most played shows | none | no | yes | yes | planned |
 | GET | `/shows/popular` | Get popular shows | none | no | yes | yes | planned |
-| GET | `/shows/streaming/{period}` | Get streaming shows | none | no | yes | yes | planned |
+| GET | `/shows/recommendations/anticipated` | Get anticipated show recommendations | required | no | yes | no | planned |
 | GET | `/shows/trending` | Get trending shows | none | no | yes | yes | planned |
 | GET | `/shows/updates/id/{start_date}` | Get recently updated show Trakt IDs | none | no | no | no | planned |
 | GET | `/shows/updates/{start_date}` | Get recently updated shows | none | no | no | no | planned |
 | GET | `/shows/watched/{period}` | Get the most watched shows | none | no | yes | yes | planned |
 | GET | `/shows/{id}` | Get a single show | none | no | no | yes | planned |
 | GET | `/shows/{id}/aliases` | Get all show aliases | none | no | no | no | planned |
+| GET | `/shows/{id}/awards` | Get show awards | none | no | no | no | planned |
 | GET | `/shows/{id}/certifications` | Get all show certifications | none | no | no | no | planned |
 | GET | `/shows/{id}/comments/{sort}` | Get all show comments | optional | no | yes | no | planned |
 | GET | `/shows/{id}/last_episode` | Get last episode | none | no | no | no | planned |
@@ -333,14 +344,14 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 
 | Method | Path | Summary | Auth | VIP | Pagination | Extended | Status |
 |---|---|---|---|---|---|---|---|
-| POST | `/sync/collection` | Add items to collection | none | no | no | no | planned |
+| POST | `/sync/collection` | Add items to collection | required | no | no | no | planned |
 | GET | `/sync/collection/episodes` | Get episode collection | required | no | yes | yes | planned |
 | GET | `/sync/collection/media` | Get media collection | required | no | yes | yes | planned |
 | GET | `/sync/collection/minimal/episodes` | Get minimal episode collection | required | no | no | no | planned |
 | GET | `/sync/collection/minimal/movies` | Get minimal movie collection | required | no | no | no | planned |
 | GET | `/sync/collection/minimal/shows` | Get minimal show collection | required | no | no | no | planned |
 | GET | `/sync/collection/movies` | Get movie collection | required | no | yes | yes | planned |
-| POST | `/sync/collection/remove` | Remove items from collection | none | no | no | no | planned |
+| POST | `/sync/collection/remove` | Remove items from collection | required | no | no | no | planned |
 | GET | `/sync/collection/shows` | Get show collection | required | no | no | yes | planned |
 | GET | `/sync/collection/{type}` | Get collection | required | no | no | yes | planned |
 | POST | `/sync/favorites` | Add items to favorites | required | no | no | no | planned |
@@ -364,7 +375,7 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | GET | `/sync/ratings/{type}/{rating}` | Get ratings | none | no | no | no | planned |
 | GET | `/sync/watched/{type}` | Get watched | none | no | no | no | planned |
 | POST | `/sync/watchlist` | Add items to watchlist | required | enhanced | no | no | planned |
-| PUT | `/sync/watchlist` | Update watchlist | none | no | no | no | planned |
+| PUT | `/sync/watchlist` | Update watchlist | required | no | no | yes | planned |
 | POST | `/sync/watchlist/remove` | Remove items from watchlist | required | no | no | no | planned |
 | POST | `/sync/watchlist/reorder` | Reorder watchlist items | none | no | no | no | planned |
 | PUT | `/sync/watchlist/{list_item_id}` | Update a watchlist item | none | no | no | no | planned |
@@ -381,6 +392,7 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | Method | Path | Summary | Auth | VIP | Pagination | Extended | Status |
 |---|---|---|---|---|---|---|---|
 | PUT | `/users/avatar` | Update avatar | required | no | no | no | planned |
+| DELETE | `/users/avatar` | Remove avatar | required | no | no | no | planned |
 | GET | `/users/blocked` | Get blocked users | required | no | no | no | planned |
 | POST | `/users/hidden/calendar/remove` | Remove hidden calendar items | required | no | no | no | planned |
 | GET | `/users/hidden/dropped` | Get dropped shows | required | no | yes | yes | planned |
@@ -394,17 +406,9 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | GET | `/users/requests/following` | Get pending following requests | required | no | no | yes | planned |
 | POST | `/users/requests/{id}` | Approve follow request | required | no | no | no | planned |
 | DELETE | `/users/requests/{id}` | Deny follow request | required | no | no | no | planned |
-| GET | `/users/saved_filters/{section}` | Get saved filters | required | only | yes | no | planned |
 | PUT | `/users/set_cover` | Update cover image | required | no | no | no | planned |
 | GET | `/users/settings` | Retrieve settings | required | no | no | no | planned |
 | PUT | `/users/settings` | Update settings | required | no | no | no | planned |
-| GET | `/users/settings/plex/` | Get Plex settings | required | no | no | no | planned |
-| PUT | `/users/settings/plex/` | Update Plex settings | required | no | no | no | planned |
-| POST | `/users/settings/plex/connect` | Connect Plex | required | no | no | no | planned |
-| DELETE | `/users/settings/plex/connect` | Disconnect Plex | required | no | no | no | planned |
-| GET | `/users/settings/plex/servers` | Get Plex servers | required | no | no | no | planned |
-| GET | `/users/settings/plex/servers/{server_id}` | Get Plex server accounts and libraries | required | no | no | no | planned |
-| POST | `/users/settings/plex/sync` | Sync Plex now | required | no | no | no | planned |
 | GET | `/users/syncs/` | Get data syncs | required | no | yes | no | planned |
 | GET | `/users/syncs/{id}` | Get a data sync | required | no | no | no | planned |
 | DELETE | `/users/syncs/{id}` | Undo a data sync | required | no | no | no | planned |
@@ -459,7 +463,7 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | POST | `/users/{id}/lists/{list_id}/report` | Report a user's list | required | no | no | no | planned |
 | GET | `/users/{id}/lists/{list_id}/smart-list-draft` | Get a smart list draft for a list | required | no | no | no | planned |
 | POST | `/users/{id}/lists/{list_id}/smart-list-draft/convert` | Turn a list into a smart list | required | no | no | no | planned |
-| GET | `/users/{id}/mir/{year}/{month}` | Get month in review | optional | no | no | yes | planned |
+| GET | `/users/{id}/mir/{year}/{month}` | Get month in review | optional | only | no | yes | planned |
 | GET | `/users/{id}/notes/{type}` | Get notes | optional | no | yes | yes | planned |
 | GET | `/users/{id}/ratings/` | Get all ratings | optional | no | no | yes | planned |
 | GET | `/users/{id}/ratings/episodes` | Get episode ratings | optional | no | no | yes | planned |
@@ -483,8 +487,10 @@ VIP-enhanced ones (HTTP 420 when a free account's limit is reached). The plugin 
 | GET | `/users/{id}/watchlist/movies/{sort}` | Get movie watchlist | optional | no | yes | yes | planned |
 | GET | `/users/{id}/watchlist/shows/{sort}` | Get show watchlist | optional | no | yes | yes | planned |
 | GET | `/users/{id}/watchlist/{type}/{sort_by}/{sort_how}` | Get watchlist | optional | no | yes | yes | planned |
-| GET | `/users/{id}/yir/{year}` | Get year in review | optional | no | no | yes | planned |
+| GET | `/users/{id}/yir/all` | Get all-time year in review | optional | only | no | yes | planned |
+| GET | `/users/{id}/yir/{year}` | Get year in review | optional | only | no | yes | planned |
 | GET | `/users/{id}/yir/{year}/persona` | Get year in review persona | optional | only | no | no | planned |
+| GET | `/users/{id}/yir/{year}/{year_end}` | Get year in review for a range of years | optional | only | no | yes | planned |
 | GET | `/users/{id}/{type}/activities` | Get social activity | optional | no | yes | yes | planned |
 
 ## watchnow
