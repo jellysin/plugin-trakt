@@ -9,6 +9,8 @@ JellySin: Jellyfin plus sin, a little temptation for your media server; said
 JELLY-sin. The sibling plugin is
 [jellysin/plugin-lastfm](https://github.com/jellysin/plugin-lastfm).
 
+**Community:** [Discord](https://discord.gg/xrNmh56vb7)
+
 > Status: in development. No release yet.
 
 ## API coverage
