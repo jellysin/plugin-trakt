@@ -1,6 +1,5 @@
 # Documentation site, published by .github/workflows/pages.yml.
-# Build: python3 -m venv build/docs-venv && build/docs-venv/bin/pip install
-# --require-hashes -r .config/docs/requirements.txt && build/docs-venv/bin/mkdocs build --strict
+# For a local build, use the pinned checker checkout and dependency lock in that workflow.
 site_name: JellySin Trakt
 site_url: https://jellysin.github.io/plugin-trakt/
 site_description: A Trakt plugin for Jellyfin 12, in development with no release yet.
