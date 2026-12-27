@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260" role="img" aria-labelledby="how-title how-desc" font-family="Inter, ui-sans-serif, sans-serif">
+  <title id="how-title">How JellySin Trakt fits between a Jellyfin server and Trakt</title>
+  <desc id="how-desc">Flow from Jellyfin server to JellySin Trakt (in development) to Trakt, with four planned areas underneath: scrobbling, history and collection, ratings, and watchlists and lists.</desc>
+
+  <rect x="24" y="40" width="212" height="96" rx="12" fill="#06b6d4" fill-opacity="0.15" stroke="#06b6d4" stroke-width="2" />
+  <text x="130" y="94" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">Jellyfin server</text>
+
+  <line x1="237" y1="88" x2="291" y2="88" stroke="#3b82f6" stroke-width="2" />
+  <polygon points="299,88 289,82 289,94" fill="#3b82f6" />
+
+  <rect x="300" y="40" width="220" height="96" rx="12" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="2" stroke-dasharray="7 5" />
+  <text x="410" y="82" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">JellySin Trakt</text>
+  <text x="410" y="108" text-anchor="middle" font-size="15" fill="#0f172a">in development</text>
+
+  <line x1="521" y1="88" x2="575" y2="88" stroke="#3b82f6" stroke-width="2" />
+  <polygon points="583,88 573,82 573,94" fill="#3b82f6" />
+
+  <rect x="584" y="40" width="212" height="96" rx="12" fill="#8b5cf6" fill-opacity="0.15" stroke="#8b5cf6" stroke-width="2" />
+  <text x="690" y="94" text-anchor="middle" font-size="18" font-weight="600" fill="#0f172a">Trakt</text>
+
+  <rect x="48" y="176" width="140" height="48" rx="10" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="2" />
+  <text x="118" y="205" text-anchor="middle" font-size="15" fill="#0f172a">scrobbling</text>
+
+  <rect x="204" y="176" width="216" height="48" rx="10" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="2" />
+  <text x="312" y="205" text-anchor="middle" font-size="15" fill="#0f172a">history and collection</text>
+
+  <rect x="436" y="176" width="120" height="48" rx="10" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="2" />
+  <text x="496" y="205" text-anchor="middle" font-size="15" fill="#0f172a">ratings</text>
+
+  <rect x="572" y="176" width="200" height="48" rx="10" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-width="2" />
+  <text x="672" y="205" text-anchor="middle" font-size="15" fill="#0f172a">watchlists and lists</text>
+</svg>

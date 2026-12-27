@@ -1,0 +1,80 @@
+# Builds the documentation site on every change that touches it and publishes
+# it to https://jellysin.github.io/plugin-trakt/ from main. A pull request
+# only builds; the deploy job holds the only Pages write access.
+name: Documentation site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - mkdocs.yml
+      - '.config/docs/**'
+      - .github/workflows/pages.yml
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'docs/**'
+      - mkdocs.yml
+      - '.config/docs/**'
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Documentation site build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: pages-build-${{ github.event.pull_request.number || github.run_id }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15.3'
+      - name: Install the pinned site generator
+        run: python -m pip install --require-hashes -r .config/docs/requirements.txt
+      - name: Build the site
+        run: mkdocs build --strict
+      # The check for outside files is kept in one place, plugin-lastfm; the commit is pinned.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: jellysin/plugin-lastfm
+          ref: 4135ba14a0112c0fcdd3da20435e50d5b64f4728
+          path: build/site-check
+          sparse-checkout: tools
+          persist-credentials: false
+      - name: Refuse scripts, styles, fonts and images from elsewhere
+        run: |
+          python build/site-check/tools/site_check.py --self-test
+          python build/site-check/tools/site_check.py build/site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: build/site
+
+  deploy:
+    name: Publish the documentation site
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # Pages accepts one deployment at a time; a running one is never cut off.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

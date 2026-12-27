@@ -1,0 +1,87 @@
+# Documentation site, published by .github/workflows/pages.yml.
+# Build: python3 -m venv build/docs-venv && build/docs-venv/bin/pip install
+# --require-hashes -r .config/docs/requirements.txt && build/docs-venv/bin/mkdocs build --strict
+site_name: JellySin Trakt
+site_url: https://jellysin.github.io/plugin-trakt/
+site_description: A Trakt plugin for Jellyfin 12, in development with no release yet.
+# No repo_url: with it, the theme asks api.github.com for repository facts from
+# every reader's browser. The navigation links the repository instead.
+copyright: 'EUPL-1.2. Fonts: Inter and JetBrains Mono, SIL OFL 1.1. <a href="https://github.com/jellysin/plugin-trakt/blob/main/LICENSE">Licence</a>'
+docs_dir: docs
+site_dir: build/site
+
+theme:
+  name: material
+  custom_dir: .config/docs/overrides
+  # Colours and fonts come from docs/stylesheets/site.css. `font: false` stops
+  # the runtime font download; the site serves Inter and JetBrains Mono itself.
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  icon:
+    logo: material/music-note
+
+plugins:
+  - search
+
+# Mermaid fences are not configured: Material loads that library from a third
+# party. Figures on the site are SVG files from docs/assets/.
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      pygments_lang_class: true
+
+extra_css:
+  - stylesheets/site.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/jellysin/plugin-trakt
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Get started: get-started.md
+  - Guide: guide.md
+  - API coverage: api-coverage.md
+  - Status: status.md
+  - GitHub: https://github.com/jellysin/plugin-trakt
