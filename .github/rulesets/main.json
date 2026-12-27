@@ -51,6 +51,9 @@
       "parameters": {
         "required_status_checks": [
           {
+            "context": "scanners"
+          },
+          {
             "context": "analyze (python)"
           },
           {
