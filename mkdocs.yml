@@ -40,7 +40,7 @@ theme:
     - content.code.copy
     - toc.follow
   icon:
-    logo: material/music-note
+    logo: material/movie-open
 
 plugins:
   - search
@@ -61,6 +61,7 @@ markdown_extensions:
 
 extra_css:
   - stylesheets/site.css
+  - stylesheets/material-commands.css
 
 extra:
   social:

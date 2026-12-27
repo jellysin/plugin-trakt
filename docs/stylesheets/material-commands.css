@@ -1,0 +1,10 @@
+/* Shared by Material for MkDocs sites. Wrap long commands visually without
+ * inserting line breaks into copied text. Leave wide code examples alone. */
+.md-typeset :is(.ds-hero__code, .vx-hero__command) pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset :is(.ds-hero__code, .vx-hero__command) pre:has(.md-code__nav, .md-clipboard) > code {
+  padding-inline-end: 3rem;
+}
