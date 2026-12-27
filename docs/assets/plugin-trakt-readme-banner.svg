@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="JellySin Trakt: A Trakt plugin for Jellyfin 12, in development with no release yet.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#111a35"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="120" rx="12" fill="url(#bg)"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M890 78 C 930 50, 970 96, 1010 70 S 1090 42, 1125 68 S 1160 92, 1170 60"
+          stroke="url(#wave)" stroke-width="14"/>
+    <path d="M890 78 C 930 50, 970 96, 1010 70 S 1090 42, 1125 68 S 1160 92, 1170 60"
+          stroke="url(#accent)" stroke-width="2.5" opacity="0.95"/>
+    <path d="M890 84 C 930 58, 970 102, 1010 78 S 1090 50, 1125 76 S 1160 98, 1170 68"
+          stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="7 9" opacity="0.6"/>
+  </g>
+
+  <text x="44" y="74" font-family="ui-sans-serif,Segoe UI,Helvetica,Arial,sans-serif"
+        font-size="52" font-weight="700" fill="#f8fafc" letter-spacing="-1">plugin-trakt<tspan fill="url(#accent)">.</tspan></text>
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15" fill="#94a3b8">
+    <text x="490" y="52">Jellyfin 12 · Plugin · In development</text>
+    <text x="490" y="76">Scrobbling · History · Ratings · Lists</text>
+  </g>
+</svg>
