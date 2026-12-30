@@ -10,7 +10,10 @@ JellySin Trakt will sync watch history, ratings and lists between [Jellyfin](htt
 
 <div align="center">
 
-<img src="docs/assets/plugin-trakt-readme-banner.svg" alt="JellySin Trakt: Trakt plugin in development for Jellyfin 12" height="120" />
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/readme-phone.png">
+  <img src="docs/assets/readme.png" width="100%" alt="plugin-trakt — keeps track of watching. A film projector, a screen and a counter.">
+</picture>
 
 </div>
 
