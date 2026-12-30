@@ -9,7 +9,7 @@ permissions:
   contents: read
 env:
   # Engine the local Praetor hooks install and run (.config/lefthook/engine.sh).
-  PRAETOR_REF: "f72ef9183a350d5dd03ff41bd3e501b88aadde09"
+  PRAETOR_REF: "6ee2ef34169ffc9ed10ce60b020e682442bd671f"
 # A newer push replaces an older run only on a pull request.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
