@@ -54,6 +54,9 @@
             "context": "scanners"
           },
           {
+            "context": "tests"
+          },
+          {
             "context": "analyze (python)"
           },
           {

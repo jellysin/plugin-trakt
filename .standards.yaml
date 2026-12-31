@@ -4,8 +4,8 @@ repository:
   owner: jellysin
   name: plugin-trakt
   visibility: public
-  description: "Trakt integration for Jellyfin 12"
-  homepage: ""
+  description: "A Jellyfin 12 plugin in development for syncing watch history, ratings and lists with Trakt. No installable release yet."
+  homepage: "https://jellysin.github.io/plugin-trakt/"
   topics:
     - jellyfin
     - jellyfin-plugin
