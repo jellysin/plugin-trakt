@@ -1,0 +1,2 @@
+# Semgrep release the CI scanners job runs; the update bot moves it.
+semgrep==1.190.0

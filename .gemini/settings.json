@@ -1,0 +1,48 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "^run_shell_command$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "praetorctl hook gemini pre-tool",
+            "timeout": 15000
+          }
+        ]
+      },
+      {
+        "matcher": "^ask_user$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "praetorctl hook gemini pre-tool",
+            "timeout": 15000
+          }
+        ]
+      }
+    ],
+    "PreCompress": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "praetorctl hook gemini pre-compact",
+            "timeout": 25000
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "praetorctl hook gemini compact-restore",
+            "timeout": 20000
+          }
+        ]
+      }
+    ]
+  }
+}

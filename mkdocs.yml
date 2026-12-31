@@ -8,6 +8,9 @@ site_description: A Trakt plugin for Jellyfin 12, in development with no release
 copyright: 'EUPL-1.2. Fonts: Inter and JetBrains Mono, SIL OFL 1.1. <a href="https://github.com/jellysin/plugin-trakt/blob/main/LICENSE">Licence</a>'
 docs_dir: docs
 site_dir: build/site
+# Decision records are read in the repository; the folder holds only the template so far.
+exclude_docs: |
+  /adr/
 
 theme:
   name: material
