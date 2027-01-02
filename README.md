@@ -127,6 +127,8 @@ Trakt is the service it connects to. The sibling plugin is
 
 ## Upstream and licence
 
+The desktop and mobile illustrations come from [Lineamentum](https://github.com/plurano/lineamentum/blob/bca66120e008c6f4f83f6c74a0fbf8b6a6c73005/tools/look/projects/plugin-trakt.py) and are licensed under [EUPL-1.2](LICENSES/EUPL-1.2.txt).
+
 EUPL-1.2 (see [`LICENSE`](LICENSE) and
 [`LICENSES/EUPL-1.2.txt`](LICENSES/EUPL-1.2.txt)). Code adapted from the upstream
 [jellyfin-plugin-trakt](https://github.com/jellyfin/jellyfin-plugin-trakt) keeps its MIT
